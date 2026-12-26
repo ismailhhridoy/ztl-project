@@ -17,7 +17,8 @@ http(async (req, res) => {
     res.writeHead(r.status, Object.fromEntries(r.headers)); return res.end(await r.text())
   }
   let file = join('dist', normalize(path))
-  if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html')
+  if (existsSync(file + '.html')) file += '.html'
+  else if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html')
   if (!existsSync(file)) file = 'dist/index.html'
   res.writeHead(200, { ...headers, 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' })
   res.end(readFileSync(file))

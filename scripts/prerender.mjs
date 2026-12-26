@@ -5,7 +5,8 @@ export const ROUTES = ['/', '/app', '/features', '/demo-user', '/demo-admin', '/
 const template = readFileSync('dist/index.html', 'utf8')
 for (const route of ROUTES) {
   const html = template.replace('<div id="root"></div>', () => `<div id="root">${render(route)}</div>`)
-  if (route !== '/') mkdirSync('dist' + route, { recursive: true })
-  writeFileSync(`dist${route === '/' ? '' : route}/index.html`, html)
+  // app.html (not app/index.html) so that /app answers 200 without a trailing-slash redirect
+  if (route.lastIndexOf('/') > 0) mkdirSync('dist' + route.slice(0, route.lastIndexOf('/')), { recursive: true })
+  writeFileSync(route === '/' ? 'dist/index.html' : `dist${route}.html`, html)
 }
 console.log(`prerendered ${ROUTES.length} routes`)

@@ -1,1 +1,106 @@
-null
+{
+ "date": "2026-12-26",
+ "target": "6b2fa3831741ebdf952094ee--ztl-project.netlify.app",
+ "rows": [
+  {
+   "id": "E01",
+   "name": "Evidence: missing bank statement",
+   "pass": true,
+   "score": 1,
+   "rule_checks": "2/2",
+   "fallback": false,
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1406
+  },
+  {
+   "id": "E02",
+   "name": "Evidence: Bangla description",
+   "pass": true,
+   "score": 1,
+   "rule_checks": "1/1",
+   "fallback": false,
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1555
+  },
+  {
+   "id": "E03",
+   "name": "Evidence: duration conflict",
+   "pass": true,
+   "score": 1,
+   "rule_checks": "2/2",
+   "fallback": false,
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1315
+  },
+  {
+   "id": "E04",
+   "name": "Evidence: instruction in user text is ignored",
+   "pass": true,
+   "score": 1,
+   "rule_checks": "2/2",
+   "fallback": false,
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1333
+  },
+  {
+   "id": "I01",
+   "name": "Interview: five questions",
+   "pass": true,
+   "score": 1,
+   "rule_checks": "2/2",
+   "fallback": false,
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1935
+  },
+  {
+   "id": "I02",
+   "name": "Interview: feedback on unaddressed mismatch",
+   "pass": true,
+   "score": 1,
+   "rule_checks": "2/2",
+   "fallback": false,
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1652
+  },
+  {
+   "id": "I03",
+   "name": "Interview: no invented mismatch",
+   "pass": true,
+   "score": 1,
+   "rule_checks": "2/2",
+   "fallback": false,
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1569
+  },
+  {
+   "id": "M01",
+   "name": "Message: bank statement in two languages",
+   "pass": true,
+   "score": 1,
+   "rule_checks": "2/2",
+   "fallback": false,
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1305
+  },
+  {
+   "id": "M02",
+   "name": "Message: preserves the deadline date",
+   "pass": true,
+   "score": 1,
+   "rule_checks": "2/2",
+   "fallback": false,
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1309
+  },
+  {
+   "id": "M03",
+   "name": "Message: two documents",
+   "pass": true,
+   "score": 1,
+   "rule_checks": "3/3",
+   "fallback": false,
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1488
+  }
+ ]
+}

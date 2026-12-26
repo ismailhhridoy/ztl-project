@@ -1,1 +1,26 @@
-null
+{
+ "date": "2026-12-26",
+ "rows": [
+  {
+   "language": "en",
+   "samples": 3,
+   "consistent": 3,
+   "rejected": 0,
+   "fallback": 0
+  },
+  {
+   "language": "bn",
+   "samples": 3,
+   "consistent": 2,
+   "rejected": 0,
+   "fallback": 0
+  },
+  {
+   "language": "mixed",
+   "samples": 3,
+   "consistent": 3,
+   "rejected": 0,
+   "fallback": 0
+  }
+ ]
+}

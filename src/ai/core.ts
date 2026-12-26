@@ -63,6 +63,8 @@ export function checkOutput(agent: Agent, raw: unknown, input: Input, records: R
   const bad = guard(v, JSON.stringify(input) + records.map((r) => r.body).join(' '))
   if (bad) return { error: 'guardrail: ' + bad }
   if (agent === 'interview' && input.mode === 'questions' && v.questions.length !== 5) return { error: 'exactly five questions are required' }
+  const [a, b] = input.durations ?? []
+  if (agent === 'interview' && input.mode === 'questions' && b !== undefined && a !== b && !v.questions.some((q: string) => q.includes(String(a)) && q.includes(String(b)) && q.includes('explain the difference'))) return { error: `one question must mention ${a} and ${b} days and ask the applicant to "explain the difference" truthfully` }
   if (agent === 'message' && input.missing.some((c: string) => !v.english.includes(phrase(c).en) || !v.bangla.includes(phrase(c).bn))) return { error: 'approved phrases must be copied word for word' }
   return { value: v }
 }

@@ -5,7 +5,8 @@ import { INPUT, GEMINI_SCHEMA } from '../../src/ai/schemas'
 import { checkOutput, retrieveFor, ruleResult } from '../../src/ai/core'
 import { redact } from '../../src/domain/guardrail'
 
-const MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite']
+// The 3.5 model is a last resort: Google retired or restricted the 2.5 models (see /docs, Assumptions).
+const MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3.5-flash-lite']
 const TIMEOUT = 8000, BUDGET = 25000, LIMIT = 4000, PER_MINUTE = 20
 const Body = z.strictObject({ agent: z.enum(['evidence', 'interview', 'message']), version: z.string().max(10).optional(), input: z.record(z.string(), z.unknown()) })
 const hits = new Map<string, number[]>()
@@ -52,7 +53,7 @@ export default async function handler(req: Request, context?: { ip?: string }) {
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: system }] },
             contents: [{ role: 'user', parts: [{ text: prompt + correction }] }],
-            generationConfig: { responseMimeType: 'application/json', responseSchema: GEMINI_SCHEMA[agent], maxOutputTokens: TOKEN_LIMIT[agent], temperature: 0.2, thinkingConfig: { thinkingBudget: 0 } },
+            generationConfig: { responseMimeType: 'application/json', responseSchema: GEMINI_SCHEMA[agent], maxOutputTokens: TOKEN_LIMIT[agent], temperature: 0.2, ...(model.startsWith('gemini-2.5') ? { thinkingConfig: { thinkingBudget: 0 } } : {}) },
           }),
         })
         if (res.status === 400) { reasons.push('HTTP 400'); break attempts }
@@ -75,5 +76,5 @@ export default async function handler(req: Request, context?: { ip?: string }) {
     }
   }
   meta.fallback = true; meta.latency_ms = Date.now() - now
-  return json({ aiFallback: true, output: ruleResult(agent, input), citations, meta, reason: reasons.at(-1) })
+  return json({ aiFallback: true, output: ruleResult(agent, input), citations, meta, reason: reasons.at(-1), attempts: reasons })
 }

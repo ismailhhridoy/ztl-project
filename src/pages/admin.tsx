@@ -75,6 +75,22 @@ const BIAS: [string, Record<string, string>][] = [
 ]
 interface BiasRow { language: string; samples: number; consistent: number; rejected: number; fallback: number }
 
+const ROUTES = ['/', '/app', '/features', '/demo-user', '/demo-admin', '/admin', '/audit', '/data', '/security', '/architecture', '/presentation', '/pitchdeck', '/launch', '/docs']
+function LiveCheck() {
+  const [rows, setRows] = useState<(string | number)[][]>([])
+  const run = async () => {
+    const out: (string | number)[][] = []
+    for (const route of ROUTES) {
+      const t = performance.now()
+      try {
+        const r = await fetch(route, { cache: 'no-store', credentials: 'omit' })
+        out.push([route, r.status, `${Math.round(performance.now() - t)} ms`, (await r.text()).includes('Synthetic demo data') ? 'yes' : 'no'])
+      } catch { out.push([route, 'failed', '-', 'no']) }
+      setRows([...out])
+    }
+  }
+  return <><Button variant="ghost" onClick={run}>Run route check from this browser</Button>{rows.length > 0 && <Table head={['Route', 'HTTP status', 'Time', 'Real content']} rows={rows} />}</>
+}
 export function Audit() {
   const s = useStore()
   const [actor, setActor] = useState(''), [action, setAction] = useState(''), [date, setDate] = useState('')
@@ -141,6 +157,7 @@ export function Audit() {
       </Card>
       <Card title="Build test results">{testData ? <><p className="mb-2 text-sm">Run {testData.date}. Unit tests: {testData.unit.passed} passed, {testData.unit.failed} failed. Browser tests: {testData.e2e.filter((t) => t.status === 'passed').length} of {testData.e2e.length} passed.</p><details><summary className="cursor-pointer underline">All browser tests</summary><Table head={['Test', 'Status']} rows={testData.e2e.map((t) => [t.title, t.status])} /></details></> : <p className="text-sm">No test run recorded.</p>}</Card>
       <Card title="Live deployment check">{deployData ? <><p className="mb-2 text-sm">{deployData.date} against {deployData.base}. AI function: {deployData.ai}</p><Table head={['Route', 'HTTP status', 'Time', 'Real content']} rows={deployData.routes.map((r) => [r.route, r.status, `${r.ms} ms`, r.content ? 'yes' : 'no'])} /></> : <p className="text-sm">Not recorded for this build yet.</p>}</Card>
+      <Card title="Check routes now"><LiveCheck /></Card>
       <Card title="Launch checklist"><List items={[
         `Build and unit tests recorded: ${testData ? 'done' : 'pending'}`, `Browser tests recorded: ${testData?.e2e.every((t) => t.status === 'passed') ? 'done' : 'pending'}`, `Live route check: ${deployData ? 'done' : 'pending'}`,
         `Gemini keys configured and live evaluation passed: ${(seededEval as EvalRun | null)?.rows.some((r) => r.pass) ? 'done' : 'pending'}`,

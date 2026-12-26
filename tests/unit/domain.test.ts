@@ -125,7 +125,7 @@ describe('AI function', () => {
     let status = 429
     globalThis.fetch = (async (url: any, init: any) => { seen.push(`${String(url).split('models/')[1].split(':')[0]} ${init.headers['x-goog-api-key']}`); return new Response('{}', { status }) }) as typeof fetch
     const r = await (await post(good, 'd')).json()
-    expect(seen).toEqual(['gemini-2.5-flash test-one', 'gemini-2.5-flash test-two', 'gemini-2.5-flash-lite test-one', 'gemini-2.5-flash-lite test-two'])
+    expect(seen).toEqual(['gemini-2.5-flash test-one', 'gemini-2.5-flash test-two', 'gemini-2.5-flash-lite test-one', 'gemini-2.5-flash-lite test-two', 'gemini-3.5-flash-lite test-one', 'gemini-3.5-flash-lite test-two'])
     expect(r.aiFallback).toBe(true); expect(JSON.stringify(r)).not.toContain('test-one')
     seen.length = 0; status = 400; await post(good, 'e'); expect(seen.length).toBe(1)
     globalThis.fetch = real; delete process.env.GEMINI_API_KEY_1; delete process.env.GEMINI_API_KEY_2

@@ -1,1 +1,91 @@
-null
+{
+ "date": "2026-12-26 11:25:17 UTC",
+ "base": "https://6b2fa3831741ebdf952094ee--ztl-project.netlify.app",
+ "routes": [
+  {
+   "route": "/",
+   "status": 200,
+   "ms": 751,
+   "content": true
+  },
+  {
+   "route": "/app",
+   "status": 200,
+   "ms": 792,
+   "content": true
+  },
+  {
+   "route": "/features",
+   "status": 200,
+   "ms": 793,
+   "content": true
+  },
+  {
+   "route": "/demo-user",
+   "status": 200,
+   "ms": 718,
+   "content": true
+  },
+  {
+   "route": "/demo-admin",
+   "status": 200,
+   "ms": 710,
+   "content": true
+  },
+  {
+   "route": "/admin",
+   "status": 200,
+   "ms": 648,
+   "content": true
+  },
+  {
+   "route": "/audit",
+   "status": 200,
+   "ms": 826,
+   "content": true
+  },
+  {
+   "route": "/data",
+   "status": 200,
+   "ms": 684,
+   "content": true
+  },
+  {
+   "route": "/security",
+   "status": 200,
+   "ms": 698,
+   "content": true
+  },
+  {
+   "route": "/architecture",
+   "status": 200,
+   "ms": 670,
+   "content": true
+  },
+  {
+   "route": "/presentation",
+   "status": 200,
+   "ms": 715,
+   "content": true
+  },
+  {
+   "route": "/pitchdeck",
+   "status": 200,
+   "ms": 776,
+   "content": true
+  },
+  {
+   "route": "/launch",
+   "status": 200,
+   "ms": 788,
+   "content": true
+  },
+  {
+   "route": "/docs",
+   "status": 200,
+   "ms": 711,
+   "content": true
+  }
+ ],
+ "ai": "HTTP 200, valid result from gemini-3.5-flash-lite in 2453 ms"
+}

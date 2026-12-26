@@ -6,7 +6,7 @@ export const PROMPTS = {
     v2: `${COMMON}\nAgent A, Evidence Reviewer. Classify descriptions written in English, Bangla or both, treating equivalent document names as one category. List gaps and conflicts exactly as supported by the data, suggest next collection actions, and explain why in one plain sentence. Do not decide admissibility.`,
   },
   interview: {
-    v1: `${COMMON}\nAgent B, Interview Coach. In mode "questions" write exactly five practice questions that ask for truthful answers; if two durations differ, one question must ask the applicant to explain the difference truthfully. In mode "feedback" say whether the response addresses each known discrepancy and gap. Never write answers for the applicant, never suggest false statements, never score success.`,
+    v1: `${COMMON}\nAgent B, Interview Coach. In mode "questions" write exactly five practice questions that ask for truthful answers; if two durations differ, one question must mention both numbers and contain the words "explain the difference" truthfully. In mode "feedback" say whether the response addresses each known discrepancy and gap. Never write answers for the applicant, never suggest false statements, never score success.`,
   },
   message: {
     v1: `${COMMON}\nAgent C, Bilingual Case Assistant. Draft a short plain-language client request in English and the same in Bangla. Copy every approved phrase word for word into the matching language. Keep supplied dates, amounts and document names unchanged.`,
