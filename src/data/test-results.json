@@ -1,0 +1,149 @@
+{
+ "date": "2026-12-26",
+ "unit": {
+  "passed": 20,
+  "failed": 0
+ },
+ "e2e": [
+  {
+   "title": "route / has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /app has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /features has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /demo-user has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /demo-admin has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /admin has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /audit has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /data has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /security has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /architecture has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /presentation has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /pitchdeck has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /launch has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /docs has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /app/cases has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /app/cases/VL-013 has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /app/deadlines has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /app/evidence has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /app/fees has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /app/interview has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /app/messages has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /app/forms has content",
+   "status": "passed"
+  },
+  {
+   "title": "route /app/settings has content",
+   "status": "passed"
+  },
+  {
+   "title": "F1 start intake on VL-001",
+   "status": "passed"
+  },
+  {
+   "title": "F2 confirm BIL notice on VL-002",
+   "status": "passed"
+  },
+  {
+   "title": "F3 check evidence on VL-003",
+   "status": "passed"
+  },
+  {
+   "title": "F4 calculate fees on VL-004",
+   "status": "passed"
+  },
+  {
+   "title": "F5 interview practice on VL-005",
+   "status": "passed"
+  },
+  {
+   "title": "F6 bilingual request on VL-006",
+   "status": "passed"
+  },
+  {
+   "title": "F7 generate IMM 5257 draft for VL-007",
+   "status": "passed"
+  },
+  {
+   "title": "F8 Demo Admin approves VL-008",
+   "status": "passed"
+  },
+  {
+   "title": "F9 run AI evaluation",
+   "status": "passed"
+  },
+  {
+   "title": "F10 audit entry after an action",
+   "status": "passed"
+  },
+  {
+   "title": "admin controls are blocked for non-admin, other cases are denied",
+   "status": "passed"
+  },
+  {
+   "title": "phone layout, language toggle and tour",
+   "status": "passed"
+  }
+ ]
+}
